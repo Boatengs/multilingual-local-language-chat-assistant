@@ -1,25 +1,39 @@
+"""List Hub models that may translate Ga (gaa) to or from English."""
 import json
 from pathlib import Path
 from huggingface_hub import HfApi
-api = HfApi(); out = {}
-for org in ["ghanaopenai", "GhanaNLP", "ghananlpcommunity", "Ghana-NLP"]:
+
+api = HfApi()
+seen = {}
+queries = ["gaa", "ga-en", "gaa-en", "en-gaa", "ga_en", "english-ga", "ga-english", "ghanaian", "ghana", "ghananlp", "ghanaopenai", "akan", "kasa", "khaya"]
+for q in queries:
+    for m in api.list_models(search=q, limit=200, full=True):
+        seen[m.id] = m
+for lang in ["gaa"]:
+    for m in api.list_models(language=lang, limit=500, full=True):
+        seen[m.id] = m
+for author in ["ghananlp", "GhanaNLP", "ghanaopenai", "Ghana-NLP", "masakhane", "facebook"]:
     try:
-        out[org] = [(m.id, m.pipeline_tag, m.downloads, str(m.last_modified)[:10]) for m in api.list_models(author=org, limit=500, full=False, sort="downloads")]
+        for m in api.list_models(author=author, limit=500, full=True):
+            if author != "facebook" or "nllb" in m.id.lower():
+                seen[m.id] = m
     except Exception as e:
-        out[org] = f"error {e}"
-cands = ["Helsinki-NLP/opus-mt-en-tw", "Helsinki-NLP/opus-mt-tw-en", "Helsinki-NLP/opus-mt-en-ee", "Helsinki-NLP/opus-mt-ee-en", "Helsinki-NLP/opus-mt-en-ha", "Helsinki-NLP/opus-mt-ha-en",
-         "Helsinki-NLP/opus-mt-en-gaa", "Helsinki-NLP/opus-mt-gaa-en", "facebook/nllb-200-distilled-600M", "facebook/nllb-200-distilled-1.3B", "facebook/nllb-200-3.3B",
-         "google/translategemma-4b-it", "google/translategemma-12b-it", "CohereLabs/aya-expanse-8b", "google/madlad400-3b-mt"]
-out["candidates"] = {}
-for c in cands:
-    try:
-        i = api.model_info(c)
-        out["candidates"][c] = {"ok": True, "gated": i.gated, "license": (i.card_data or {}).get("license") if i.card_data else None, "downloads": i.downloads}
-    except Exception as e:
-        out["candidates"][c] = {"ok": False, "err": str(e)[:200]}
-for q in ["translategemma", "twi ewe ga translation", "gaa"]:
-    try:
-        out[f"search:{q}"] = [(m.id, m.downloads) for m in api.list_models(search=q, limit=30, sort="downloads")]
-    except Exception as e:
-        out[f"search:{q}"] = str(e)
-Path("probe/out/models.json").write_text(json.dumps(out, indent=1, default=str))
+        print(author, e)
+rows = []
+for mid, m in seen.items():
+    tags = list(m.tags or [])
+    rows.append({"id": mid, "pipeline": m.pipeline_tag, "downloads": m.downloads, "likes": m.likes,
+                 "modified": str(m.last_modified), "gaa_tag": "gaa" in tags or "language:gaa" in tags, "tags": tags[:40]})
+rows.sort(key=lambda r: (not r["gaa_tag"], -(r["downloads"] or 0)))
+out = Path("probe/out"); out.mkdir(parents=True, exist_ok=True)
+(out / "ga_models.json").write_text(json.dumps(rows, indent=1))
+cards = {}
+for r in rows:
+    if r["gaa_tag"] or "ga" in r["id"].lower().replace("ghana", ""):
+        try:
+            p = api.hf_hub_download(r["id"], "README.md")
+            cards[r["id"]] = Path(p).read_text(errors="ignore")[:4000]
+        except Exception as e:
+            cards[r["id"]] = f"ERR {e}"
+(out / "ga_cards.json").write_text(json.dumps(cards, indent=1))
+print(len(rows), sum(r["gaa_tag"] for r in rows))
