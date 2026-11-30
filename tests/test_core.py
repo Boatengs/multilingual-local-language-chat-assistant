@@ -28,3 +28,17 @@ def test_chrf_and_bootstrap():
 
 def test_columns():
     assert COLUMNS[:5] == ["id", "set", "lang", "en", "local"]
+
+
+def test_protect_and_restore():
+    from kasa.protect import protect, restore
+
+    text = "localword Homowo localword NHIS localword?"
+    for style in ("x_number", "angle", "names", "caps_code"):
+        masked, mapping = protect(text, ["Homowo", "NHIS"], style)
+        assert "Homowo" not in masked and "NHIS" not in masked
+        assert restore(masked, mapping) == text
+    assert protect(text, ["Homowo"], "none") == (text, {})
+    # the longer term is masked first
+    masked, mapping = protect("National Health Insurance Scheme", ["NHIS", "National Health Insurance Scheme"], "x_number")
+    assert masked == "X1" and mapping == {"X1": "National Health Insurance Scheme"}
