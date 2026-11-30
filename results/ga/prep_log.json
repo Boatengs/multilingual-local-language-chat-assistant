@@ -1,0 +1,7 @@
+{
+ "file_rows": 8136,
+ "dropped_overlap_with_test": 503,
+ "train": 7327,
+ "dev": 300,
+ "test": 500
+}
