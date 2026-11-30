@@ -1,1 +1,1 @@
-{"questions": "data/qa/questions_revised.csv", "shards": 4, "tag": "revised_inputs_kb", "kb": ["none", "official", "official+question_sources"]}
+{"questions": "data/qa/questions_checked.csv", "shards": 4, "tag": "checked_protect_gaft", "kb": ["none", "official", "official+question_sources"], "ga_model_run": "46458615719"}
