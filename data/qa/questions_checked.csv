@@ -1,0 +1,81 @@
+id,topic,lang,question,answer,source
+health_1,health,twi,Afe bɛn mu na Ghana hyɛɛ National Health Insurance mmara no?,2003 (put into effect in 2004),checked
+health_1,health,ewe,Ƒe ka me Ghana ɖo National Health Insurance se la?,2003 (put into effect in 2004),checked
+health_1,health,hau,A wace shekara Ghana ta zartar da dokar inshorar lafiya ta ƙasa?,2003 (put into effect in 2004),claude_unchecked
+health_2,health,twi,Ghana National Health Insurance no tua nyinsɛn ne awoɔ ho ka anaa?,Yes,checked
+health_2,health,ewe,Ðe Ghana ƒe National Health Insurance xea fe ɖe fufɔfɔ kple vidzidzi ŋuti dɔyɔyɔ ta?,Yes,checked
+health_2,health,hau,Shin inshorar lafiya ta ƙasa ta Ghana tana biyan kuɗin kula da mata masu juna biyu?,Yes,claude_unchecked
+health_3,health,twi,Malaria ho bammɔ panee a Ghana fii ase de maa mmofra wɔ 2019 mu no din de sɛn?,"RTS,S",checked
+health_3,health,ewe,Ŋkɔ ka nye malaria dɔxeɖetike (vaccine) si Ghana de asi nana ɖeviwo le ƒe 2019 me?,"RTS,S",checked
+health_3,health,hau,Mene ne sunan allurar rigakafin zazzaɓin cizon sauro da Ghana ta fara bai wa yara a 2019?,"RTS,S",claude_unchecked
+health_4,health,twi,Bosome ne afe bɛn mu na Ghana fii ase de malaria ho bammɔ panee no maa nnipa wɔ ne pilot programme no mu?,April 2019,checked
+health_4,health,ewe,Ɣleti kple ƒe ka me Ghana de asi malaria dɔxeɖetike la nana le eƒe pilot programme me?,April 2019,checked
+health_4,health,hau,A wane wata kuma a wace shekara Ghana ta fara bayar da allurar rigakafin zazzaɓin cizon sauro a shirin gwajinta?,April 2019,claude_unchecked
+health_5,health,twi,"Aman mmiɛnsa bɛn mu na wɔsɔɔ RTS,S malaria ho bammɔ panee no hwɛe?","Ghana, Kenya and Malawi",checked
+health_5,health,ewe,"Dukɔ etɔ̃ kawo me wowɔ RTS,S malaria dɔxeɖetike la ƒe dodokpɔ le?","Ghana, Kenya and Malawi",checked
+health_5,health,hau,"Waɗanne ƙasashe uku ne suka gwada allurar rigakafin zazzaɓin cizon sauro ta RTS,S?","Ghana, Kenya and Malawi",claude_unchecked
+money_1,money,twi,Wɔda so gye E-levy wɔ mobile money transfers so wɔ Ghana anaa?,"No, it was repealed from 2 April 2025",checked
+money_1,money,ewe,Ðe wogale E-levy xɔm ɖe mobile money transfers ŋu le Ghana fifia?,"No, it was repealed from 2 April 2025",checked
+money_1,money,hau,Shin har yanzu ana karɓar E-levy kan tura kuɗin mobile money a Ghana?,"No, it was repealed from 2 April 2025",claude_unchecked
+money_2,money,twi,"Bere a na wɔgye E-levy no, na ɛyɛ ɔha mu nkyɛmu sɛn wɔ electronic transfers so?",1%,checked
+money_2,money,ewe,Alafa me nenie E-levy la nɔ ɖe electronic transfers ŋu hafi woɖe eɖa?,1%,checked
+money_2,money,hau,Kashi nawa ne E-levy ake karɓa a kan tura kuɗi ta hanyar lantarki kafin a soke shi?,1%,claude_unchecked
+money_3,money,twi,Pesewa ahe na ɛyɛ Ghana sidi baako?,100,checked
+money_3,money,ewe,Pesewa nenie wɔa Ghana sidi ɖeka?,100,checked
+money_3,money,hau,Pesewa nawa ne suke yin sidi ɗaya na Ghana?,100,claude_unchecked
+money_4,money,twi,Dɛn na SSNIT gyina hɔ ma?,Social Security and National Insurance Trust,checked
+money_4,money,ewe,Nu kae SSNIT fia?,Social Security and National Insurance Trust,checked
+money_4,money,hau,Mene ne cikakken sunan SSNIT?,Social Security and National Insurance Trust,claude_unchecked
+money_5,money,twi,Afe bɛn mu na wɔde SSNIT sii hɔ?,1972,checked
+money_5,money,ewe,Ƒe ka me woɖo SSNIT anyi?,1972,checked
+money_5,money,hau,A wace shekara aka kafa SSNIT?,1972,claude_unchecked
+government_1,government,twi,Mantam ahe na ɛwɔ Ghana?,16,checked
+government_1,government,ewe,Nutome nenie le Ghana?,16,checked
+government_1,government,hau,Ghana tana da yankuna nawa?,16,claude_unchecked
+government_2,government,twi,Mfeɛ a ɛsua koraa a ɛsɛ sɛ obi adi ansa na watumi ato aba wɔ Ghana yɛ sɛn?,18,checked
+government_2,government,ewe,Ƒe nenie wòle be ame naxɔ hafi wòate ŋu ada akɔ le Ghana?,18,checked
+government_2,government,hau,Shekara nawa ne mafi ƙaranci da mutum zai kai kafin ya sami damar zaɓe a Ghana?,18,claude_unchecked
+government_3,government,twi,"Sɛnea 1992 Constitution no te no, Ghana ɔmanpanyin bere baako yɛ mfeɛ ahe, na mprɛ ahe na ɔbɛtumi adi bere no?","Four years, at most two terms",checked
+government_3,government,ewe,"Le 1992 Constitution la nu, ƒe nenie Ghana dukplɔla ƒe ɣeyiɣi ɖeka xɔna, eye ɣeyiɣi nenie wòate ŋu anɔ zi dzi?","Four years, at most two terms",checked
+government_3,government,hau,"Bisa ga Kundin Tsarin Mulki na 1992, shekara nawa ne wa'adin shugaban ƙasar Ghana, kuma wa'adi nawa ne zai iya yi?","Four years, at most two terms",claude_unchecked
+government_4,government,twi,"Ghana amammu mmara a yɛde di dwuma seesei no, afe bɛn mu na ɔmanfoɔ penee so wɔ referendum mu?",1992,checked
+government_4,government,ewe,Ƒe ka me Ghanatɔwo da akɔ le referendum me tsɔ lɔ̃ ɖe Constitution si le zãzã me fifia la dzi?,1992,checked
+government_4,government,hau,A wace shekara aka amince da kundin tsarin mulkin Ghana na yanzu ta hanyar ƙuri'ar raba gardama?,1992,claude_unchecked
+government_5,government,twi,Da bɛn na wɔtaa to Ghana ɔmanpanyin ne mmarahyɛbagua aba?,"7 December, every four years",checked
+government_5,government,ewe,Ŋkeke ka dzie wowɔa Ghana dukplɔla kple Parliament ƒe akɔdada zi geɖe?,"7 December, every four years",checked
+government_5,government,hau,A wace rana ake yawan gudanar da zaɓen shugaban ƙasa da na 'yan majalisar dokoki a Ghana?,"7 December, every four years",claude_unchecked
+culture_1,culture,twi,Nnipa bɛn na wɔdi Homowo afahyɛ no?,The Ga people,checked
+culture_1,culture,ewe,Ame kawoe ɖua Homowo ŋkekenyui?,The Ga people,checked
+culture_1,culture,hau,Waɗanne mutane ne suke bikin Homowo?,The Ga people,claude_unchecked
+culture_2,culture,twi,Homowo din no kyerɛ dɛn?,To hoot at hunger,checked
+culture_2,culture,ewe,Nu kae ŋkɔ Homowo fia?,To hoot at hunger,checked
+culture_2,culture,hau,Mene ne ma'anar sunan Homowo?,To hoot at hunger,claude_unchecked
+culture_3,culture,twi,Nnipa bɛn na wɔdi Hogbetsotso afahyɛ no?,The Anlo (Ewe) people,checked
+culture_3,culture,ewe,Ame kawoe ɖua Hogbetsotso ŋkekenyui?,The Anlo (Ewe) people,checked
+culture_3,culture,hau,Waɗanne mutane ne suke bikin Hogbetsotso?,The Anlo (Ewe) people,claude_unchecked
+culture_4,culture,twi,Bosome bɛn mu na wɔdi Hogbetsotso afahyɛ no?,The first Saturday of November,checked
+culture_4,culture,ewe,Ɣleti ka me woɖua Hogbetsotso ŋkekenyui?,The first Saturday of November,checked
+culture_4,culture,hau,A wane wata ake bikin Hogbetsotso?,The first Saturday of November,claude_unchecked
+culture_5,culture,twi,Akan da din bɛn na wɔde ma abarimaa a wɔwoo no Memeneda?,Kwame,checked
+culture_5,culture,ewe,Akan ŋkeke ŋkɔ ka wotsɔna naa ŋutsuvi si wodzi le Memleɖa?,Kwame,checked
+culture_5,culture,hau,Wane ne sunan ranar haihuwar Akan da ake ba wa yaro namiji da aka haifa ranar Asabar?,Kwame,claude_unchecked
+health_1,health,gaa,Ghana too National Health Insurance shikpɔŋ lɛ afeiŋ?,2003 (put into effect in 2004),checked
+health_2,health,gaa,Ghana National Health Insurance lɛ eba awo hewalɛ?,Yes,checked
+health_3,health,gaa,Maŋŋ ni Ghana ba malaria aduro lɛ he ni wɔhe biilɛwo naa 2019?,"RTS,S",checked
+health_4,health,gaa,Ghana hee malaria aduro lɛ wɔ pilot programme lɛ ni afiŋ ni bosome ni?,April 2019,checked
+health_5,health,gaa,"Mani etɛ ni wɔyɛ RTS,S malaria aduro lɛ sɔhwɛ wɔɔ?","Ghana, Kenya and Malawi",checked
+money_1,money,gaa,E-levy lɛ daŋŋ wɔtsɔɔ he wɔ Ghana mobile money transfers lɛ he?,"No, it was repealed from 2 April 2025",checked
+money_2,money,gaa,E-levy lɛ hɛ sika ni eba electronic transfers he nɛ wɔtsɔɔ ni wɔtsɔɔ he?,1%,checked
+money_3,money,gaa,Pesewas etɛ ni eba Ghana cedi kome?,100,checked
+money_4,money,gaa,SSNIT lɛ hewɔ ni?,Social Security and National Insurance Trust,checked
+money_5,money,gaa,SSNIT wɔhe afeiŋ?,1972,checked
+government_1,government,gaa,Ghana wɔ regions niŋ ni?,16,checked
+government_2,government,gaa,Ghana eŋŋ ni afiŋ ni akɛ ni amɛ hee akɛ wɔto aba?,18,checked
+government_3,government,gaa,"1992 Constitution lɛ he ni, Ghana president lɛ ehaŋ afeiŋ ni, eba akɛ wɔhaŋ ni?","Four years, at most two terms",checked
+government_4,government,gaa,"Ghana Constitution si wɔhe wɔɔ afei ni, wɔhaŋ afiŋ ni wɔreferendum lɛ he?",1992,checked
+government_5,government,gaa,Ghana president kple parliament aba lɛ wɔɔ wɔ daŋŋ?,"7 December, every four years",checked
+culture_1,culture,gaa,Amɛ niŋ ni wɔyɛ Homowo festival lɛ?,The Ga people,checked
+culture_2,culture,gaa,Homowo lɛ hewɔ ni?,To hoot at hunger,checked
+culture_3,culture,gaa,Amɛ niŋ ni wɔyɛ Hogbetsotso festival lɛ?,The Anlo (Ewe) people,checked
+culture_4,culture,gaa,Hogbetsotso festival lɛ wɔɔ bosome ni?,The first Saturday of November,checked
+culture_5,culture,gaa,Akan heŋŋ ni wɔtsɔɔ bi ni wɔji wɔ Memeneda?,Kwame,checked

@@ -11,6 +11,7 @@ Which model translates which direction comes from the benchmark in results/ (ROU
 from __future__ import annotations
 
 import csv
+import os
 import re
 import time
 from dataclasses import dataclass, field
@@ -35,6 +36,9 @@ ROUTES = {
     ("gaa", "en"): "opus_mt",
     ("en", "gaa"): "opus_mt",
 }
+# A fine-tuned Ga to English model (kasa.ga finetune) is used when KASA_GA_EN_MODEL names its folder.
+if os.environ.get("KASA_GA_EN_MODEL"):
+    ROUTES[("gaa", "en")] = "opus_mt_ft_gaa_en"
 DONT_KNOW = "I don't know based on the sources I found."
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"

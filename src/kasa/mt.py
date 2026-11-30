@@ -19,6 +19,8 @@ OPUS = {
     ("en", "gaa"): "Helsinki-NLP/opus-mt-en-gaa",
     ("gaa", "en"): "Helsinki-NLP/opus-mt-gaa-en",
 }
+# local folders that replace a hub model for one direction (a fine-tuned model)
+OPUS_LOCAL: dict = {}
 # MADLAD-400 target tags; checked against the tokenizer at load time, unsupported ones are dropped
 MADLAD = {"en": "en", "twi": "ak", "ewe": "ee", "hau": "ha", "gaa": "gaa"}
 SPECS = {
@@ -90,7 +92,7 @@ class Opus(Model):
         if pair not in self._loaded:
             from transformers import MarianMTModel, MarianTokenizer
 
-            hub = OPUS[pair]
+            hub = OPUS_LOCAL.get(pair, OPUS[pair])
             self._loaded = {pair: (MarianTokenizer.from_pretrained(hub), MarianMTModel.from_pretrained(hub).eval())}
         return self._loaded[pair]
 
@@ -143,6 +145,12 @@ def load(name: str) -> Model:
         # its saved tokenizer config needs transformers 5; the vocabulary is the base model's
     if name == "opus_mt":
         return Opus()
+    if name == "opus_mt_ft_gaa_en":
+        import os
+
+        o = Opus()
+        OPUS_LOCAL[("gaa", "en")] = os.environ["KASA_GA_EN_MODEL"]
+        return o
     if name == "madlad_3b":
         return Madlad()
     raise ValueError(name)
