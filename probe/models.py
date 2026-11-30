@@ -9,9 +9,8 @@ queries = ["gaa", "ga-en", "gaa-en", "en-gaa", "ga_en", "english-ga", "ga-englis
 for q in queries:
     for m in api.list_models(search=q, limit=200, full=True):
         seen[m.id] = m
-for lang in ["gaa"]:
-    for m in api.list_models(language=lang, limit=500, full=True):
-        seen[m.id] = m
+for m in api.list_models(filter="gaa", limit=500, full=True):
+    seen[m.id] = m
 for author in ["ghananlp", "GhanaNLP", "ghanaopenai", "Ghana-NLP", "masakhane", "facebook"]:
     try:
         for m in api.list_models(author=author, limit=500, full=True):
