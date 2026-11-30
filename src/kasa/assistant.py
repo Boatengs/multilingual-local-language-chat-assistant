@@ -174,7 +174,14 @@ class Assistant:
 
     def ask(self, question: str, lang: str, reply_lang: str) -> dict:
         t0 = time.time()
-        q_en = self.translate(localize_terms(question, lang, self.glossary), lang, "en") if lang != "en" else question
+        if lang != "en":
+            # protected names (Homowo, NHIS, ...) go through translation as placeholders: see kasa.protect and results/protect
+            from .protect import protect, restore
+
+            masked, mapping = protect(localize_terms(question, lang, self.glossary), [t.en for t in self.glossary if t.keep], "x_number")
+            q_en = restore(self.translate(masked, lang, "en"), mapping)
+        else:
+            q_en = question
         t1 = time.time()
         ranked, info = retrieve(self.llm, self.wiki, q_en, kb=self.kb)
         if ranked:
