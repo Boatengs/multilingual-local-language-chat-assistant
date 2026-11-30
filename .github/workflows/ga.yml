@@ -1,0 +1,117 @@
+name: ga
+on:
+  push:
+    branches: [work]
+    paths: [".github/requests/ga.json"]
+permissions:
+  contents: write
+env:
+  JUDGE_URL: https://huggingface.co/bartowski/Qwen2.5-14B-Instruct-GGUF/resolve/main/Qwen2.5-14B-Instruct-Q4_K_M.gguf
+jobs:
+  marian:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        direction: ["gaa>en", "en>gaa"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "transformers>=4.48,<5" sentencepiece sacremoses protobuf pandas pyarrow sacrebleu huggingface_hub
+      - name: Split
+        run: PYTHONPATH=src python -m kasa.ga prep
+      - name: Baseline (same code path)
+        run: PYTHONPATH=src python -m kasa.ga translate --system opus --direction "${{ matrix.direction }}" --out out/preds
+      - name: Fine-tune
+        run: PYTHONPATH=src python -m kasa.ga finetune --direction "${{ matrix.direction }}" --out out/model --epochs 4
+      - name: Translate with the fine-tuned model
+        run: PYTHONPATH=src python -m kasa.ga translate --system opus_ft --model-dir out/model --direction "${{ matrix.direction }}" --out out/preds
+      - run: |
+          mkdir -p out/logs
+          cp data/ga/prep_log.json out/logs/
+          cp out/model/train_log.json "out/logs/train_log_$(echo '${{ matrix.direction }}' | tr '>' '-').json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ga-model-${{ strategy.job-index }}
+          path: out/model/
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ga-out-marian-${{ strategy.job-index }}
+          path: |
+            out/preds/
+            out/logs/
+  qwen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install pandas pyarrow sacrebleu huggingface_hub requests
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: gguf-llama32-3b-qwen25-14b
+      - name: llama.cpp and model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p models dl llamabin
+          [ -f models/judge.gguf ] || curl -sSL -o models/judge.gguf "$JUDGE_URL"
+          gh api 'repos/ggml-org/llama.cpp/releases?per_page=100' --jq '[.[] | {tag: .tag_name, asset: ([.assets[].name | select(test("bin-ubuntu-x64\\.(zip|tar\\.gz)$"))][0])} | select(.asset != null)][0]' > rel.json
+          gh release download "$(jq -r .tag rel.json)" -R ggml-org/llama.cpp --pattern "$(jq -r .asset rel.json)" -D dl
+          cd dl && (tar xf *.tar.gz 2>/dev/null || unzip -q *.zip); cd ..
+          cp -r "$(dirname "$(find dl -name llama-server -type f | head -1)")"/. llamabin/
+      - name: Split
+        run: PYTHONPATH=src python -m kasa.ga prep
+      - name: Translate
+        run: |
+          export LD_LIBRARY_PATH=$PWD/llamabin:$LD_LIBRARY_PATH
+          llamabin/llama-server -m models/judge.gguf -c 4096 -t 4 --port 8081 --log-disable > judge.log 2>&1 &
+          PYTHONPATH=src python -m kasa.ga translate --system qwen14b_fewshot --out out/preds
+          kill %1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ga-out-qwen
+          path: out/preds/
+  report:
+    needs: [marian, qwen]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas pyarrow sacrebleu numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ga-out-*
+          path: out
+          merge-multiple: true
+      - name: Report
+        run: |
+          mkdir -p results/ga
+          cp out/logs/*.json results/ga/ 2>/dev/null || true
+          cp out/preds/questions_*.csv results/ga/ 2>/dev/null || true
+          mkdir -p preds_only && cp out/preds/*.parquet preds_only/
+          PYTHONPATH=src python -m kasa.bench_mt report --data data/mt --preds preds_only --out results/ga
+      - name: Commit
+        run: |
+          git config user.name "Sam Boateng"
+          git config user.email "32736261+Boatengs@users.noreply.github.com"
+          git add results/ga
+          git commit -m "Ga results: fine-tuned OPUS and Qwen2.5 14B against OPUS"
+          git pull --rebase origin work
+          git push origin HEAD:work
