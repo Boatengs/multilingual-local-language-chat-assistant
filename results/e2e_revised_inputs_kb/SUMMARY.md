@@ -1,6 +1,6 @@
-# End to end, revised Twi, Ewe and Hausa questions
+# End to end, Claude translated Twi, Ewe and Hausa questions
 
-Questions: data/qa/questions_revised.csv, from the translation file Sam uploaded on 23 November 2026 (raw file: data/qa/raw/revised_2026-11-23.txt). Against the ChatGPT version, 14 Twi, 20 Ewe and 10 Hausa questions differ. The Ga column was identical to ChatGPT's, so Ga was not rerun.
+Questions: data/qa/questions_revised.csv, from a translation file Sam uploaded on 23 November 2026 (raw file: data/qa/raw/revised_2026-11-23.txt). The translations were made by Claude, not by a native speaker; the file and rows are labelled "revised" for historical reasons. No set of test questions in this repo has been checked by a native speaker yet. Against the ChatGPT version, 14 Twi, 20 Ewe and 10 Hausa questions differ. The Ga column was identical to ChatGPT's, so Ga was not rerun.
 
 Correct / incorrect / not attempted, out of 20.
 
