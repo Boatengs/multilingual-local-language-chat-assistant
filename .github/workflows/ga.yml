@@ -103,9 +103,9 @@ jobs:
       - name: Report
         run: |
           mkdir -p results/ga
-          cp out/logs/*.json results/ga/ 2>/dev/null || true
-          cp out/preds/questions_*.csv results/ga/ 2>/dev/null || true
-          mkdir -p preds_only && cp out/preds/*.parquet preds_only/
+          find out -name '*.json' -exec cp {} results/ga/ \;
+          find out -name 'questions_*.csv' -exec cp {} results/ga/ \;
+          mkdir -p preds_only && find out -name '*.parquet' -exec cp {} preds_only/ \;
           PYTHONPATH=src python -m kasa.bench_mt report --data data/mt --preds preds_only --out results/ga
       - name: Commit
         run: |

@@ -1,0 +1,39 @@
+name: ga_report
+on:
+  push:
+    branches: [work]
+    paths: [".github/requests/ga_report.json"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas pyarrow sacrebleu numpy
+      - name: Download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(jq -r .run .github/requests/ga_report.json)
+          for n in ga-out-marian-0 ga-out-marian-1 ga-out-qwen; do gh run download $run -R ${{ github.repository }} -n $n -D out/$n; done
+          find out -type f
+      - name: Report
+        run: |
+          mkdir -p results/ga preds_only
+          find out -name '*.json' -exec cp {} results/ga/ \;
+          find out -name 'questions_*.csv' -exec cp {} results/ga/ \;
+          find out -name '*.parquet' -exec cp {} preds_only/ \;
+          PYTHONPATH=src python -m kasa.bench_mt report --data data/mt --preds preds_only --out results/ga
+      - name: Commit
+        run: |
+          git config user.name "Sam Boateng"
+          git config user.email "32736261+Boatengs@users.noreply.github.com"
+          git add results/ga
+          git commit -m "Ga results with Qwen2.5 14B"
+          git pull --rebase origin work
+          git push origin HEAD:work
