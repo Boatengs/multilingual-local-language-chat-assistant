@@ -1,0 +1,27 @@
+{
+ "none": {
+  "kept": 51,
+  "total": 81,
+  "share": 0.63
+ },
+ "x_number": {
+  "kept": 68,
+  "total": 81,
+  "share": 0.84
+ },
+ "angle": {
+  "kept": 64,
+  "total": 81,
+  "share": 0.79
+ },
+ "names": {
+  "kept": 18,
+  "total": 81,
+  "share": 0.222
+ },
+ "caps_code": {
+  "kept": 68,
+  "total": 81,
+  "share": 0.84
+ }
+}
